@@ -8,7 +8,6 @@
 
 'use strict';
 
-var url = require('url');
 var httpreq = require('httpreq');
 var ntlm = require('./ntlm');
 var http = require('http');
@@ -32,7 +31,7 @@ exports.method = function(method, options, finalCallback){
 
 	// is https?
 	var isHttps = false;
-	var reqUrl = url.parse(options.url);
+	var reqUrl = new URL(options.url);
 	if(reqUrl.protocol == 'https:') isHttps = true;
 
 	// set keepaliveAgent (http or https):
